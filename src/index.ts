@@ -8,6 +8,7 @@ import orderRoutes from './routes/orderRoutes';
 import reportRoutes from './routes/reportRoutes';
 import aiRoutes from './routes/aiRoutes';
 import couriersRoutes from './routes/couriersRoutes';
+import deliveryRoutes from './routes/deliveryRoutes';
 
 dotenv.config();
 
@@ -25,6 +26,7 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/couriers', couriersRoutes);
+app.use('/api/delivery-options', deliveryRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'API GalonKu berjalan normal' });
