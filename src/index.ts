@@ -8,27 +8,27 @@ import productRoutes from './routes/productRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import aiRoutes from './routes/aiRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
+import couriersRoutes from './routes/couriersRoutes.js';
 
 dotenv.config();
 
 const app = express();
 
-// 1. Middleware dasar
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// 2. Buka akses folder uploads agar foto produk bisa tampil di frontend
 app.use('/uploads', express.static(path.resolve('uploads')));
 
-// 3. Daftarkan semua endpoint API
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/couriers', couriersRoutes);
 
-// 4. Endpoint cek status server
 app.get('/', (_req, res) => {
   res.json({ success: true, message: 'Server Backend GalonKu aktif!' });
 });
